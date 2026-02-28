@@ -4,7 +4,7 @@ from google import genai
 from google.genai import types
 import argparse
 from prompts import system_prompt
-from functions.call_function import available_functions
+from functions.call_function import available_functions, call_function
 
 load_dotenv()
 api_key = os.environ.get("GEMINI_API_KEY")
@@ -32,17 +32,24 @@ def main():
         print(f"Response tokens: {r_tokens}")
         
     f_list = response.function_calls
+    f_responses = []
     
     if f_list == None:
         print(response.text)
     else:
-        for f in f_list:
-            print(f"Calling function: {f.name}({f.args})")
-    
-    
-   
-    
-
+        for f_call in f_list:
+            f_call_result = call_function(f_call, args.verbose)
+            if not f_call_result.parts:
+                raise Exception("Emprty Parts")
+            if f_call_result.parts[0].function_response == None:
+                raise Exception("f response is none")
+            if f_call_result.parts[0].function_response.response == None:
+                raise Exception("f response.response is none")
+            f_responses.append(f_call_result.parts[0])
+            if args.verbose:
+                print(f"-> {f_call_result.parts[0].function_response.response}")
+                        
+                    
 
 if __name__ == "__main__":
     main()
