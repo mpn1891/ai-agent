@@ -12,10 +12,6 @@ schema_get_file_content = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "directory": types.Schema(
-                type=types.Type.STRING,
-                description="Directory path to read file from, relative to the working directory (default is the working directory itself)",
-            ),
             "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="Desired File to read",
@@ -46,8 +42,5 @@ def get_file_content(working_directory, file_path):
         return content
     except Exception as err:
         return f"Error: Unexpected {err=}, {type(err)=}"
-        
-    
-get_file_content('/home/matt/workspace/mpn1891/ai-agent/functions', '/home/matt/workspace/mpn1891/ai-agent/functions/get_file_contents.py')
 
     
